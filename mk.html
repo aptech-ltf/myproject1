@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Marksheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    input[type='text'], input[type='number'] {
+      width: 100%;
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      background: #e9f7ef;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Marksheet</h2>
+
+    <label>Student Name:</label>
+    <input type="text" id="name" placeholder="Enter name">
+    <label>Roll No:</label>
+    <input type="text" id="roll" placeholder="Enter roll number">
+
+    <table id="marksTable">
+      <tr>
+        <th>Subject</th>
+        <th>Total Marks</th>
+        <th>Obtained Marks</th>
+      </tr>
+      <tr>
+        <td>Math<input type="number" id="math" value="100"></td>
+      </tr>
+      <tr>
+        <td>English<input type="number" id="english" value="100"></td>
+      </tr>
+      <tr>
+        <td>Science<input type="number" id="science" value="100"></td>
+      </tr>
+    </table>
+
+    <button onclick="calculate()">Calculate Result</button>
+
+    <div id="output" class="result">
+      <p><b>Name:</b> <span id="stu_name"></span></p>
+      <p><b>Roll:</b> <span id="stu_roll"></span></p>
+      <p><b>Total Marks:</b> <span id="totalMarks"></span></p>
+      <p><b>Obtained Marks:</b> <span id="obtMarks"></span></p>
+      <p><b>Percentage:</b> <span id="percent"></span>%</p>
+      <p><b>Grade:</b> <span id="grade"></span></p>
+    </div>
+  </div>
+
+  <script>
+        function calculate(){
+          // Subjects
+          let math = parseInt(document.getElementById('math').value);
+          let english = parseInt(document.getElementById('english').value);
+          let science = parseInt(document.getElementById('science').value);
+         
+          let total_marks = 300;
+          let obtain = math + english + science;
+          let percentage = obtain / total_marks * 100;
+
+          // Name and Roll
+          let name = document.getElementById('name').value;
+          let roll = document.getElementById('roll').value;
+
+          // Print
+          let stu_name = document.getElementById('stu_name').innerText = name;
+          let stu_roll = document.getElementById('stu_roll').innerText = roll;
+          let totalMarks = document.getElementById('totalMarks').innerText = total_marks;
+          let obtMarks = document.getElementById('obtMarks').innerText = obtain;
+          let percent = document.getElementById('percent').innerText = percentage.toFixed(2);
+          
+          let grade;
+          
+          if(percentage >= 90){
+            grade = "A1"
+            
+          }else if(percentage >= 80){
+            grade = 'A'
+            
+          }else if(percentage >= 70){
+            grade = "B"
+            
+          }else if(percentage >= 60){
+            grade = "C"
+            
+          }else if(percentage >= 50){
+            grade = "PASS"
+            
+          }else{
+            grade = "<h3 style='color:red;'>FAIL</h3>"
+          }
+          
+          let stu_grade = document.getElementById('grade').innerHTML = grade;
+        }
+  </script>
+</body>
+</html>
